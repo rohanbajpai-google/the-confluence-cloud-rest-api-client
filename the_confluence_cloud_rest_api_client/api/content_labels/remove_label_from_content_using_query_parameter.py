@@ -1,0 +1,157 @@
+from http import HTTPStatus
+from typing import Any, Optional, Union, cast
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+
+
+
+def _get_kwargs(
+    id: str,
+    *,
+    name: str,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    params: dict[str, Any] = {}
+
+    params["name"] = name
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+
+    _kwargs: dict[str, Any] = {
+        "method": "delete",
+        "url": "/wiki/rest/api/content/{id}/label".format(id=id,),
+        "params": params,
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[Any]:
+    if response.status_code == 204:
+        return None
+
+    if response.status_code == 403:
+        return None
+
+    if response.status_code == 404:
+        return None
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    id: str,
+    *,
+    client: AuthenticatedClient,
+    name: str,
+
+) -> Response[Any]:
+    r""" Remove label from content using query parameter
+
+     Removes a label from a piece of content. Labels can't be deleted from archived content.
+    This is similar to [Remove label from content](#api-content-id-label-label-delete)
+    except that the label name is specified via a query parameter.
+
+    Use this method if the label name has \"/\" characters, as
+    [Remove label from content using query parameter](#api-content-id-label-delete)
+    does not accept \"/\" characters for the label name.
+
+    **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:
+    Permission to update the content.
+
+    Args:
+        id (str):
+        name (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+name=name,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio_detailed(
+    id: str,
+    *,
+    client: AuthenticatedClient,
+    name: str,
+
+) -> Response[Any]:
+    r""" Remove label from content using query parameter
+
+     Removes a label from a piece of content. Labels can't be deleted from archived content.
+    This is similar to [Remove label from content](#api-content-id-label-label-delete)
+    except that the label name is specified via a query parameter.
+
+    Use this method if the label name has \"/\" characters, as
+    [Remove label from content using query parameter](#api-content-id-label-delete)
+    does not accept \"/\" characters for the label name.
+
+    **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:
+    Permission to update the content.
+
+    Args:
+        id (str):
+        name (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+name=name,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+

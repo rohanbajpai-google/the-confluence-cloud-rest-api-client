@@ -1,0 +1,70 @@
+from collections.abc import Mapping
+from typing import Any, TypeVar, Optional, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+
+
+
+
+
+
+T = TypeVar("T", bound="ConnectModule")
+
+
+
+@_attrs_define
+class ConnectModule:
+    """ A [Connect module](https://developer.atlassian.com/cloud/confluence/modules/admin-page/) in the same format as in
+    the
+    [app descriptor](https://developer.atlassian.com/cloud/confluence/app-descriptor/).
+
+        Example:
+            {'key': 'my-webitem', 'location': 'system.admin/globalsettings', 'url': '/my-web-item', 'name': {'value': 'My
+                Web Item'}}
+
+     """
+
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        connect_module = cls(
+        )
+
+
+        connect_module.additional_properties = d
+        return connect_module
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

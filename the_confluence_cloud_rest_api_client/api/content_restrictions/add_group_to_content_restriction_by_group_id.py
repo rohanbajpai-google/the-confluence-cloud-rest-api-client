@@ -1,0 +1,150 @@
+from http import HTTPStatus
+from typing import Any, Optional, Union, cast
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.add_group_to_content_restriction_by_group_id_operation_key import AddGroupToContentRestrictionByGroupIdOperationKey
+
+
+
+def _get_kwargs(
+    id: str,
+    operation_key: AddGroupToContentRestrictionByGroupIdOperationKey,
+    group_id: str,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "put",
+        "url": "/wiki/rest/api/content/{id}/restriction/byOperation/{operation_key}/byGroupId/{group_id}".format(id=id,operation_key=operation_key,group_id=group_id,),
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[Any]:
+    if response.status_code == 200:
+        return None
+
+    if response.status_code == 400:
+        return None
+
+    if response.status_code == 403:
+        return None
+
+    if response.status_code == 404:
+        return None
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    id: str,
+    operation_key: AddGroupToContentRestrictionByGroupIdOperationKey,
+    group_id: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Any]:
+    """ Add group to content restriction
+
+     Adds a group to a content restriction by Group Id. That is, grant read or update
+    permission to the group for a piece of content.
+
+    **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:
+    Permission to edit the content.
+
+    Args:
+        id (str):
+        operation_key (AddGroupToContentRestrictionByGroupIdOperationKey):
+        group_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+operation_key=operation_key,
+group_id=group_id,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio_detailed(
+    id: str,
+    operation_key: AddGroupToContentRestrictionByGroupIdOperationKey,
+    group_id: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Any]:
+    """ Add group to content restriction
+
+     Adds a group to a content restriction by Group Id. That is, grant read or update
+    permission to the group for a piece of content.
+
+    **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**:
+    Permission to edit the content.
+
+    Args:
+        id (str):
+        operation_key (AddGroupToContentRestrictionByGroupIdOperationKey):
+        group_id (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+     """
+
+
+    kwargs = _get_kwargs(
+        id=id,
+operation_key=operation_key,
+group_id=group_id,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
